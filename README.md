@@ -19,7 +19,7 @@ Tuần 1 đã tạo một bucket S3 riêng tư tại us-east-1. API Gateway, Lam
 
 Sinh viên chủ trì đồ án, xác định yêu cầu, lựa chọn giải pháp kỹ thuật, quản lý tiến độ và chịu trách nhiệm về kết quả. ChatGPT Codex hỗ trợ kỹ thuật theo yêu cầu, bao gồm thao tác AWS được ủy quyền, lập bản thảo thiết kế, thu thập minh chứng và chuẩn hóa tài liệu. Phạm vi hỗ trợ và tình trạng xác minh cá nhân được ghi trong nhật ký.
 
-Báo cáo tuần được nhập trực tiếp bằng Markdown trên website học phần. Ảnh công khai trong evidence/week-01 đã che thông tin phiên và định danh AWS. Bản gốc, Word, PDF và ZIP được lưu cục bộ, không đính kèm khi nộp.
+Báo cáo tuần được nhập trực tiếp bằng Markdown trên website học phần. Ảnh PNG trong evidence/week-01 hiển thị thông tin tài khoản và tài nguyên AWS như trên Console. Các tệp JPEG gốc, Word, PDF và ZIP được lưu cục bộ, không đính kèm khi nộp.
 
 ## Tái lập nền tảng
 

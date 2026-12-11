@@ -25,8 +25,8 @@ Trạng thái ảnh không xác nhận việc sinh viên đã tự đối chiế
 |09|S3|[W01_09_S3_DefaultEncryption.png](../../evidence/week-01/W01_09_S3_DefaultEncryption.png)|Hình 1.9. Mã hóa mặc định bằng khóa S3 quản lý. S3 → Properties → Default encryption, dòng SSE-S3.|VERIFIED • ảnh|
 |10|S3|[W01_10_S3_Tags.png](../../evidence/week-01/W01_10_S3_Tags.png)|Hình 1.10. Ba thẻ quản lý tài nguyên. S3 → Properties → Tags, toàn bộ ba hàng.|VERIFIED • ảnh|
 |11|CLI|W01_11_AWS_CLI_Verification.png|Hình 1.11. Kiểm chứng tài khoản, vùng và thời gian UTC. Phiên CLI được phép, chụp kết quả truy vấn STS, Region và date -u, ẩn phần thông tin xác thực trước khi chụp.|PENDING_EVIDENCE|
-|12|Git|[duykhang-0243/feature-flag-service](https://github.com/duykhang-0243/feature-flag-service)|[Lịch sử commit](https://github.com/duykhang-0243/feature-flag-service/commits/main/) trên nhánh main. Bản công khai tách khỏi lịch sử cục bộ để bảo vệ định danh AWS.|Liên kết trực tiếp|
+|12|Git|[duykhang-0243/feature-flag-service](https://github.com/duykhang-0243/feature-flag-service)|[Lịch sử commit](https://github.com/duykhang-0243/feature-flag-service/commits/main/) trên nhánh main. Kho công khai có lịch sử riêng với kho cục bộ.|Liên kết trực tiếp|
 |13|Thiết kế|[W01_13_Architecture_Diagram.png](../../evidence/week-01/W01_13_Architecture_Diagram.png)|Hình 1.13. Kiến trúc đề xuất cho ba tuần đầu. Bản xuất PNG từ thiết kế, không phải ảnh AWS.|VERIFIED • sơ đồ|
 |14|S3|[W01_14_Final_Resource_Check.png](../../evidence/week-01/W01_14_Final_Resource_Check.png)|Hình 1.14. Danh sách bucket sau khi thiết lập. S3 → General purpose buckets, tên, vùng, ngày tạo và tổng số bucket.|VERIFIED • ảnh|
 
-Tệp [capture-times.csv](../../evidence/week-01/capture-times.csv) ghi thời điểm lưu và SHA-256 của ảnh JPEG gốc cục bộ. Ảnh PNG công khai được che định danh nên có mã băm khác. Thời điểm lưu ảnh không biểu thị số giờ thực hành.
+Tệp [capture-times.csv](../../evidence/week-01/capture-times.csv) ghi thời điểm lưu và SHA-256 của ảnh JPEG gốc cục bộ. Ảnh PNG công khai giữ nguyên nội dung ảnh chụp. Mã băm JPEG không dùng để xác minh tệp PNG. Thời điểm lưu ảnh không biểu thị số giờ thực hành.

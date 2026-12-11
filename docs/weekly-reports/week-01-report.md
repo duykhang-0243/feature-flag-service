@@ -130,7 +130,7 @@ Ba thẻ được đọc lại trong Properties gồm Project=FeatureFlagService
 
 ## 14. Hình ảnh minh chứng
 
-[Thư mục ảnh và nhật ký](https://github.com/duykhang-0243/feature-flag-service/tree/main/evidence/week-01) · [Thời điểm lưu ảnh gốc](https://github.com/duykhang-0243/feature-flag-service/blob/main/evidence/week-01/capture-times.csv). Bản đăng che định danh AWS và thông tin phiên. Ký hiệu REDACTED thay thế mã tài khoản.
+[Thư mục ảnh và nhật ký](https://github.com/duykhang-0243/feature-flag-service/tree/main/evidence/week-01) · [Thời điểm lưu ảnh gốc](https://github.com/duykhang-0243/feature-flag-service/blob/main/evidence/week-01/capture-times.csv). Ảnh chụp hiển thị định danh AWS. Trong phần văn bản, REDACTED thay thế mã tài khoản.
 
 ![Learner Lab đang hoạt động](https://raw.githubusercontent.com/duykhang-0243/feature-flag-service/main/evidence/week-01/W01_01_LearnerLab_Status.png)
 
@@ -210,7 +210,7 @@ IAM từ chối access-analyzer:ListPolicyGenerations khi tải phần tạo ch�
 
 ## 16. Nhật ký công việc
 
-Ngày 11/12/2026, phiên Learner Lab ghi nhận việc kiểm tra IAM và VPC, tạo bucket S3, đối chiếu quyền, mã hóa và thẻ. Hồ sơ thiết kế gồm sơ đồ, hai bản ghi mẫu và sáu thao tác API. Việc công bố minh chứng gồm che định danh, kiểm tra liên kết và đồng bộ kho GitHub.
+Ngày 11/12/2026, phiên Learner Lab ghi nhận việc kiểm tra IAM và VPC, tạo bucket S3, đối chiếu quyền, mã hóa và thẻ. Hồ sơ thiết kế gồm sơ đồ, hai bản ghi mẫu và sáu thao tác API. Việc công bố minh chứng gồm kiểm tra ảnh, đối chiếu liên kết và đồng bộ kho GitHub.
 
 Thời gian thực hành cá nhân tuần 1 do sinh viên xác nhận là 10 giờ. Nhật ký ghi tổng thời lượng của tuần.
 
@@ -220,7 +220,7 @@ Thời gian thực hành cá nhân tuần 1 do sinh viên xác nhận là 10 gi�
 
 ## 17. Vai trò của sinh viên và phạm vi hỗ trợ của AI
 
-Sinh viên chủ trì đồ án, xác định yêu cầu, lựa chọn giải pháp kỹ thuật, quản lý tiến độ và chịu trách nhiệm về kết quả. Theo ủy quyền của sinh viên, ChatGPT Codex đã thao tác trên AWS Console để xem IAM và VPC, tạo và kiểm tra bucket S3, lưu ảnh minh chứng. Công cụ hỗ trợ phân tích giới hạn quyền, xây dựng bản thảo kiến trúc, sơ đồ, mô hình dữ liệu và đặc tả API, soạn hướng dẫn và chuẩn hóa báo cáo, che định danh và đưa tài liệu lên GitHub theo yêu cầu. Sinh viên xác nhận tổng thời gian thực hành cá nhân tuần 1 là 10 giờ. Chưa có phân bổ theo buổi hoặc biên bản tự đối chiếu từng cấu hình.
+Sinh viên chủ trì đồ án, xác định yêu cầu, lựa chọn giải pháp kỹ thuật, quản lý tiến độ và chịu trách nhiệm về kết quả. Theo ủy quyền của sinh viên, ChatGPT Codex đã thao tác trên AWS Console để xem IAM và VPC, tạo và kiểm tra bucket S3, lưu ảnh minh chứng. Công cụ hỗ trợ phân tích giới hạn quyền, xây dựng bản thảo kiến trúc, sơ đồ, mô hình dữ liệu và đặc tả API, soạn hướng dẫn và chuẩn hóa báo cáo, cập nhật ảnh minh chứng và đưa tài liệu lên GitHub theo yêu cầu. Sinh viên xác nhận tổng thời gian thực hành cá nhân tuần 1 là 10 giờ. Chưa có phân bổ theo buổi hoặc biên bản tự đối chiếu từng cấu hình.
 
 ## 18. Kế hoạch tuần 2
 
