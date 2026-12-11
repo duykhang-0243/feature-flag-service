@@ -1,0 +1,33 @@
+# Self-Built Feature Flag Service with DynamoDB and Lambda
+
+Ngô Duy Khang • 24110243 • Cloud Computing, HK1 2026–2027, đợt 2 • GVHD Huỳnh Xuân Phụng.
+
+## Tuần 1 · 10 giờ thực hành
+
+[Báo cáo Markdown đầy đủ](docs/weekly-reports/week-01-report.md) · [Ảnh và nhật ký](evidence/week-01/) · [Lịch sử commit](https://github.com/duykhang-0243/feature-flag-service/commits/main/)
+
+Tuần 1 đã tạo một bucket S3 riêng tư tại us-east-1. API Gateway, Lambda, DynamoDB, CloudWatch và hai SDK đang ở giai đoạn thiết kế. Dự án không sử dụng AWS AppConfig.
+
+![Sơ đồ kiến trúc dự kiến](evidence/week-01/W01_13_Architecture_Diagram.png)
+
+## Hồ sơ tuần 1
+
+- [Tiến độ và ARN](PROGRESS.md) • [Báo cáo](docs/weekly-reports/week-01-report.md) • [Minh chứng](docs/weekly-reports/week-01-evidence-index.md)
+- [Nghiên cứu](docs/research/week-01-research.md) • [Yêu cầu](docs/requirements.md) • [Kiến trúc](docs/architecture/architecture.md)
+- [DynamoDB](docs/database-design/dynamodb-schema.md) • [API](docs/api-design/api-specification.md) • [OpenAPI](docs/api-design/openapi.yaml)
+- [Vấn đáp](docs/weekly-reports/week-01-presentation-guide.md) • [Nhật ký cá nhân và khai báo AI](docs/weekly-reports/week-01-worklog.md)
+
+Sinh viên chủ trì đồ án, xác định yêu cầu, lựa chọn giải pháp kỹ thuật, quản lý tiến độ và chịu trách nhiệm về kết quả. ChatGPT Codex hỗ trợ kỹ thuật theo yêu cầu, bao gồm thao tác AWS được ủy quyền, lập bản thảo thiết kế, thu thập minh chứng và chuẩn hóa tài liệu. Phạm vi hỗ trợ và tình trạng xác minh cá nhân được ghi trong nhật ký.
+
+Báo cáo tuần được nhập trực tiếp bằng Markdown trên website học phần. Ảnh công khai trong evidence/week-01 đã che thông tin phiên và định danh AWS. Bản gốc, Word, PDF và ZIP được lưu cục bộ, không đính kèm khi nộp.
+
+## Tái lập nền tảng
+
+1. Dùng AWS Academy Learner Lab, kiểm tra ngân sách, xác nhận tài khoản và us-east-1. Đối chiếu LabRole và VPC mặc định, giữ nguyên tài nguyên do lớp cấp.
+2. S3 → General purpose buckets. Nếu đã có bucket đúng tên và đúng tài khoản thì mở để kiểm tra, tránh tạo trùng. Khi dựng lại trong Lab được phép, đặt feature-flag-artifacts-{account-id}-{region}. Tên toàn cục có thể đã bị chiếm, khi đó thêm hậu tố ngẫu nhiên và cập nhật sổ tài nguyên.
+3. Chọn General purpose, ACL disabled, Block all public access On, Versioning disabled, SSE-S3. Gắn Project=FeatureFlagService, Owner=24110243 và Environment=dev. Kiểm tra Properties, Permissions và Objects. Chưa cần nạp gói demo.
+4. Xem hướng dẫn trình bày để kiểm chứng bằng CLI nếu được cấp phiên. Chưa có lệnh triển khai API trong tuần 1.
+
+## Dọn tài nguyên an toàn
+
+Giữ bucket nền tảng cho gói demo tuần 3 và kiểm tra ngân sách khi kết thúc buổi. Kết thúc phiên Lab theo lịch của sinh viên. Việc kết thúc phiên không đồng nghĩa xóa bucket. Trước khi dọn cuối kỳ đối chiếu tài khoản, ARN, tags, nguồn tham chiếu và bản sao của gói build. Kiểm tra cả phiên bản, delete marker và multipart upload nếu có. Khi chủ sở hữu đã duyệt và chắc chắn có thể khôi phục, dọn đúng đối tượng dự án rồi mới xóa bucket rỗng nếu không còn phụ thuộc. Lưu ảnh kiểm kê và chi phí sau dọn. Không xóa VPC mặc định, LabRole hoặc tài nguyên lớp.

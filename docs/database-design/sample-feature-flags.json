@@ -1,0 +1,36 @@
+[
+  {
+    "flagKey": "new_cart",
+    "enabled": true,
+    "userRules": {
+      "tester01": true,
+      "blocked01": false
+    },
+    "groupRules": [
+      {
+        "group": "control",
+        "value": false
+      },
+      {
+        "group": "vip",
+        "value": true
+      }
+    ],
+    "rolloutPercentage": 30,
+    "defaultValue": false,
+    "version": 1,
+    "createdAt": "2026-01-01T00:00:00Z",
+    "updatedAt": "2026-01-01T00:00:00Z"
+  },
+  {
+    "flagKey": "coupon_button",
+    "enabled": true,
+    "userRules": {},
+    "groupRules": [],
+    "rolloutPercentage": null,
+    "defaultValue": true,
+    "version": 1,
+    "createdAt": "2026-01-01T00:00:00Z",
+    "updatedAt": "2026-01-01T00:00:00Z"
+  }
+]

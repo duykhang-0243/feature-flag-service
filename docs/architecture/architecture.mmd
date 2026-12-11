@@ -1,0 +1,20 @@
+flowchart LR
+  A[Administrator] -->|HTTPS SigV4| G[Amazon API Gateway]
+  U[End User] --> D[Demo Application]
+  S[(Amazon S3 private)] -.->|Authenticated release download| D
+  D --> J[JavaScript SDK]
+  J --> C[Client cache JS]
+  P[Python SDK] --> K[Client cache Python]
+  C -->|Miss HTTPS| G
+  K -->|Miss HTTPS| G
+  G -->|CRUD| M[Lambda Management]
+  G -->|POST /evaluate| E[Lambda Evaluation]
+  M -->|CRUD| B[(Amazon DynamoDB)]
+  E -->|GetItem| B
+  R[IAM LabRole] -.-> M
+  R -.-> E
+  M -.-> W[Amazon CloudWatch]
+  E -.-> W
+  G -.-> W
+  classDef current fill:#d3f4e6,stroke:#14795a
+  class S,R current
