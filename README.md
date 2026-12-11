@@ -24,7 +24,7 @@ Báo cáo tuần được nhập trực tiếp bằng Markdown trên website h�
 ## Tái lập nền tảng
 
 1. Dùng AWS Academy Learner Lab, kiểm tra ngân sách, xác nhận tài khoản và us-east-1. Đối chiếu LabRole và VPC mặc định, giữ nguyên tài nguyên do lớp cấp.
-2. S3 → General purpose buckets. Nếu đã có bucket đúng tên và đúng tài khoản thì mở để kiểm tra, tránh tạo trùng. Khi dựng lại trong Lab được phép, đặt feature-flag-artifacts-{account-id}-{region}. Tên toàn cục có thể đã bị chiếm, khi đó thêm hậu tố ngẫu nhiên và cập nhật sổ tài nguyên.
+2. S3 → General purpose buckets. Nếu đã có bucket đúng tên và đúng tài khoản thì mở để kiểm tra, tránh tạo trùng. Bucket của tuần 1 là feature-flag-artifacts-736474493378-us-east-1. Khi tái lập trong tài khoản khác, thay mã tài khoản và vùng tương ứng. Tên toàn cục có thể đã bị chiếm, khi đó thêm hậu tố ngẫu nhiên và cập nhật sổ tài nguyên.
 3. Chọn General purpose, ACL disabled, Block all public access On, Versioning disabled, SSE-S3. Gắn Project=FeatureFlagService, Owner=24110243 và Environment=dev. Kiểm tra Properties, Permissions và Objects. Chưa cần nạp gói demo.
 4. Xem hướng dẫn trình bày để kiểm chứng bằng CLI nếu được cấp phiên. Chưa có lệnh triển khai API trong tuần 1.
 

@@ -21,6 +21,6 @@ VERIFIED áp dụng cho tài liệu và minh chứng hiện có. Sinh viên ch�
 
 |Tên và loại|Region và ARN|Tag|Thời điểm tạo|Xác minh và vòng đời|
 |---|---|---|---|---|
-|feature-flag-artifacts-REDACTED-us-east-1 • S3 General purpose|us-east-1 • arn:aws:s3:::feature-flag-artifacts-REDACTED-us-east-1|Project=FeatureFlagService, Owner=24110243, Environment=dev|11/12/2026 11:26:54 UTC+7|VERIFIED • Objects (0), Properties, Permissions và danh sách sau tạo. Giữ cho bản build demo. Xem README trước khi dọn.|
+|feature-flag-artifacts-736474493378-us-east-1 • S3 General purpose|us-east-1 • arn:aws:s3:::feature-flag-artifacts-736474493378-us-east-1|Project=FeatureFlagService, Owner=24110243, Environment=dev|11/12/2026 11:26:54 UTC+7|VERIFIED • Objects (0), Properties, Permissions và danh sách sau tạo. Giữ cho bản build demo. Xem README trước khi dọn.|
 
 LabRole và VPC mặc định có sẵn. Không sửa hoặc xóa. [Nhật ký ảnh](docs/weekly-reports/week-01-evidence-index.md).
