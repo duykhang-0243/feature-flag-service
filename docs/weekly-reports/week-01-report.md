@@ -53,7 +53,7 @@ Quản trị viên cần tạo, đọc, liệt kê, sửa, tắt và xóa cờ. 
 
 Sơ đồ phân biệt tài nguyên đã có với thành phần dự kiến. Lambda sử dụng mạng mặc định do AWS quản lý vì luồng chính chỉ gọi các dịch vụ quản lý qua HTTPS. Thiết kế chấp nhận phụ thuộc một vùng để giảm khối lượng vận hành.
 
-![Kiến trúc đề xuất cho ba tuần đầu](https://raw.githubusercontent.com/duykhang-0243/feature-flag-service/0798b422646054e20608796c58f5f1e371c69380/evidence/week-01/W01_13_Architecture_Diagram.png)
+![Kiến trúc đề xuất cho ba tuần đầu](https://raw.githubusercontent.com/duykhang-0243/feature-flag-service/9fa2bc0e08950cfe30a3b22dfd7671f761eacdf6/evidence/week-01/W01_13_Architecture_Diagram.png)
 
 *Hình 1.13. Kiến trúc đề xuất cho ba tuần đầu.*
 
@@ -130,13 +130,13 @@ Ba thẻ được đọc lại trong Properties gồm Project=FeatureFlagService
 
 ## 14. Hình ảnh minh chứng
 
-[Thư mục ảnh và nhật ký](https://github.com/duykhang-0243/feature-flag-service/tree/main/evidence/week-01) · [Thời điểm lưu ảnh gốc](https://github.com/duykhang-0243/feature-flag-service/blob/main/evidence/week-01/capture-times.csv). Ảnh chụp hiển thị định danh AWS.
+[Thư mục ảnh và nhật ký](https://github.com/duykhang-0243/feature-flag-service/tree/main/evidence/week-01) · [Thời điểm lưu ảnh gốc](https://github.com/duykhang-0243/feature-flag-service/blob/main/evidence/week-01/capture-times.csv). Ảnh hiển thị định danh AWS và đã được xử lý để loại bỏ con trỏ cùng quầng sáng. [Ghi chú xử lý ảnh](https://github.com/duykhang-0243/feature-flag-service/blob/main/docs/weekly-reports/week-01-evidence-index.md).
 
-![Learner Lab đang hoạt động](https://raw.githubusercontent.com/duykhang-0243/feature-flag-service/0798b422646054e20608796c58f5f1e371c69380/evidence/week-01/W01_01_LearnerLab_Status.png)
+![Learner Lab đang hoạt động](https://raw.githubusercontent.com/duykhang-0243/feature-flag-service/9fa2bc0e08950cfe30a3b22dfd7671f761eacdf6/evidence/week-01/W01_01_LearnerLab_Status.png)
 
 *Hình 1.1. Learner Lab đang hoạt động.*
 
-![Tài khoản thực hành và vùng N. Virginia](https://raw.githubusercontent.com/duykhang-0243/feature-flag-service/0798b422646054e20608796c58f5f1e371c69380/evidence/week-01/W01_02_AWS_Account_Region.png)
+![Tài khoản thực hành và vùng N. Virginia](https://raw.githubusercontent.com/duykhang-0243/feature-flag-service/9fa2bc0e08950cfe30a3b22dfd7671f761eacdf6/evidence/week-01/W01_02_AWS_Account_Region.png)
 
 *Hình 1.2. Tài khoản thực hành và vùng N. Virginia.*
 
@@ -144,11 +144,11 @@ Ba thẻ được đọc lại trong Properties gồm Project=FeatureFlagService
 
 ## Ngân sách và quyền hiện có
 
-![Mức sử dụng ngân sách tại thời điểm kiểm tra](https://raw.githubusercontent.com/duykhang-0243/feature-flag-service/0798b422646054e20608796c58f5f1e371c69380/evidence/week-01/W01_03_Budget_Status.png)
+![Mức sử dụng ngân sách tại thời điểm kiểm tra](https://raw.githubusercontent.com/duykhang-0243/feature-flag-service/9fa2bc0e08950cfe30a3b22dfd7671f761eacdf6/evidence/week-01/W01_03_Budget_Status.png)
 
 *Hình 1.3. Mức sử dụng ngân sách tại thời điểm kiểm tra.*
 
-![Bảy chính sách gắn với LabRole và giới hạn Access Analyzer](https://raw.githubusercontent.com/duykhang-0243/feature-flag-service/0798b422646054e20608796c58f5f1e371c69380/evidence/week-01/W01_04_IAM_LabRole.png)
+![Bảy chính sách gắn với LabRole và giới hạn Access Analyzer](https://raw.githubusercontent.com/duykhang-0243/feature-flag-service/9fa2bc0e08950cfe30a3b22dfd7671f761eacdf6/evidence/week-01/W01_04_IAM_LabRole.png)
 
 *Hình 1.4. Bảy chính sách gắn với LabRole và giới hạn Access Analyzer.*
 
@@ -156,11 +156,11 @@ Ba thẻ được đọc lại trong Properties gồm Project=FeatureFlagService
 
 ## Mạng và kết quả tạo kho lưu trữ
 
-![VPC mặc định đang sẵn sàng](https://raw.githubusercontent.com/duykhang-0243/feature-flag-service/0798b422646054e20608796c58f5f1e371c69380/evidence/week-01/W01_05_VPC_Overview.png)
+![VPC mặc định đang sẵn sàng](https://raw.githubusercontent.com/duykhang-0243/feature-flag-service/9fa2bc0e08950cfe30a3b22dfd7671f761eacdf6/evidence/week-01/W01_05_VPC_Overview.png)
 
 *Hình 1.5. VPC mặc định đang sẵn sàng.*
 
-![Thông báo tạo bucket thành công](https://raw.githubusercontent.com/duykhang-0243/feature-flag-service/0798b422646054e20608796c58f5f1e371c69380/evidence/week-01/W01_06_S3_CreateBucket.png)
+![Thông báo tạo bucket thành công](https://raw.githubusercontent.com/duykhang-0243/feature-flag-service/9fa2bc0e08950cfe30a3b22dfd7671f761eacdf6/evidence/week-01/W01_06_S3_CreateBucket.png)
 
 *Hình 1.6. Thông báo tạo bucket thành công.*
 
@@ -168,11 +168,11 @@ Ba thẻ được đọc lại trong Properties gồm Project=FeatureFlagService
 
 ## Thuộc tính và quyền truy cập S3
 
-![Vùng, ngày tạo và Versioning của bucket](https://raw.githubusercontent.com/duykhang-0243/feature-flag-service/0798b422646054e20608796c58f5f1e371c69380/evidence/week-01/W01_07_S3_Bucket_Overview.png)
+![Vùng, ngày tạo và Versioning của bucket](https://raw.githubusercontent.com/duykhang-0243/feature-flag-service/9fa2bc0e08950cfe30a3b22dfd7671f761eacdf6/evidence/week-01/W01_07_S3_Bucket_Overview.png)
 
 *Hình 1.7. Vùng, ngày tạo và Versioning của bucket.*
 
-![Chặn truy cập công khai ở cấp bucket](https://raw.githubusercontent.com/duykhang-0243/feature-flag-service/0798b422646054e20608796c58f5f1e371c69380/evidence/week-01/W01_08_S3_BlockPublicAccess.png)
+![Chặn truy cập công khai ở cấp bucket](https://raw.githubusercontent.com/duykhang-0243/feature-flag-service/9fa2bc0e08950cfe30a3b22dfd7671f761eacdf6/evidence/week-01/W01_08_S3_BlockPublicAccess.png)
 
 *Hình 1.8. Chặn truy cập công khai ở cấp bucket.*
 
@@ -180,11 +180,11 @@ Ba thẻ được đọc lại trong Properties gồm Project=FeatureFlagService
 
 ## Mã hóa và quản lý tài nguyên
 
-![Mã hóa mặc định bằng khóa S3 quản lý](https://raw.githubusercontent.com/duykhang-0243/feature-flag-service/0798b422646054e20608796c58f5f1e371c69380/evidence/week-01/W01_09_S3_DefaultEncryption.png)
+![Mã hóa mặc định bằng khóa S3 quản lý](https://raw.githubusercontent.com/duykhang-0243/feature-flag-service/9fa2bc0e08950cfe30a3b22dfd7671f761eacdf6/evidence/week-01/W01_09_S3_DefaultEncryption.png)
 
 *Hình 1.9. Mã hóa mặc định bằng khóa S3 quản lý.*
 
-![Ba thẻ quản lý tài nguyên](https://raw.githubusercontent.com/duykhang-0243/feature-flag-service/0798b422646054e20608796c58f5f1e371c69380/evidence/week-01/W01_10_S3_Tags.png)
+![Ba thẻ quản lý tài nguyên](https://raw.githubusercontent.com/duykhang-0243/feature-flag-service/9fa2bc0e08950cfe30a3b22dfd7671f761eacdf6/evidence/week-01/W01_10_S3_Tags.png)
 
 *Hình 1.10. Ba thẻ quản lý tài nguyên.*
 
@@ -192,7 +192,7 @@ Ba thẻ được đọc lại trong Properties gồm Project=FeatureFlagService
 
 ## Đối chiếu cuối phiên
 
-![Danh sách bucket sau khi thiết lập](https://raw.githubusercontent.com/duykhang-0243/feature-flag-service/0798b422646054e20608796c58f5f1e371c69380/evidence/week-01/W01_14_Final_Resource_Check.png)
+![Danh sách bucket sau khi thiết lập](https://raw.githubusercontent.com/duykhang-0243/feature-flag-service/9fa2bc0e08950cfe30a3b22dfd7671f761eacdf6/evidence/week-01/W01_14_Final_Resource_Check.png)
 
 *Hình 1.14. Danh sách bucket sau khi thiết lập.*
 
