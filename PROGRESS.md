@@ -24,3 +24,8 @@ VERIFIED áp dụng cho tài liệu và minh chứng hiện có. Sinh viên ch�
 |feature-flag-artifacts-736474493378-us-east-1 • S3 General purpose|us-east-1 • arn:aws:s3:::feature-flag-artifacts-736474493378-us-east-1|Project=FeatureFlagService, Owner=24110243, Environment=dev|11/12/2026 11:26:54 UTC+7|VERIFIED • Objects (0), Properties, Permissions và danh sách sau tạo. Giữ cho bản build demo. Xem README trước khi dọn.|
 
 LabRole và VPC mặc định có sẵn. Không sửa hoặc xóa. [Nhật ký ảnh](docs/weekly-reports/week-01-evidence-index.md).
+# Tuần 2 · 16/12/2026
+
+Đã kiểm tra hai bước quyền riêng biệt. Learner Lab cho phép gán `LabRole` cho Lambda, và Lambda đọc được DynamoDB khi chạy với role đó. `POST /evaluate` trả HTTP 200 với yêu cầu ký SigV4 và HTTP 403 với yêu cầu không ký.
+
+[Kết quả triển khai, kiểm thử và hướng dẫn tái lập](evidence/week-02/README.md)
