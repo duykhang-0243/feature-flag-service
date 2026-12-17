@@ -154,12 +154,13 @@ def verify(session, endpoint):
     fetched = signed_request(session, "GET", base + "/" + test_key)
     print("GET /flags/{flagKey}:", fetched.status_code, fetched.text)
     assert fetched.status_code == 200 and json.loads(fetched.text)["flagKey"] == test_key
-    body["enabled"] = False
-    updated = signed_request(session, "PUT", base + "/" + test_key, body,
+    update_body = {key: value for key, value in body.items() if key != "flagKey"}
+    update_body["enabled"] = False
+    updated = signed_request(session, "PUT", base + "/" + test_key, update_body,
                              {"if-match": f'"{version}"'})
     print("PUT /flags/{flagKey}:", updated.status_code, updated.text)
     assert updated.status_code == 200 and json.loads(updated.text)["version"] == version + 1
-    stale = signed_request(session, "PUT", base + "/" + test_key, body,
+    stale = signed_request(session, "PUT", base + "/" + test_key, update_body,
                            {"if-match": f'"{version}"'})
     print("Stale PUT:", stale.status_code)
     assert stale.status_code == 412
