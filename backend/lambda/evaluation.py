@@ -207,8 +207,11 @@ def handler(event, context):
     except (KeyError, ValueError, TypeError, json.JSONDecodeError):
         return error(400, "INVALID_INPUT", "Invalid request or stored configuration")
     except Exception as exc:
-        code = getattr(exc, "response", {}).get("Error", {}).get("Code", "unknown")
-        LOGGER.warning("Request dependency failed (%s, AWS code=%s)", type(exc).__name__, code)
+        aws_error = getattr(exc, "response", {}).get("Error", {})
+        code = aws_error.get("Code", "unknown")
+        message = aws_error.get("Message", "")[:200]
+        LOGGER.warning("Request dependency failed (%s, AWS code=%s, detail=%s)",
+                       type(exc).__name__, code, message)
         return error(503, "SERVICE_UNAVAILABLE", "Flag storage unavailable")
     finally:
         LOGGER.info(json.dumps({"requestId": request_id, "flagKey": key, "version": version,
