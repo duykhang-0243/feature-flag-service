@@ -71,7 +71,8 @@ def handler(event, context):
         flag = table().get_item(Key={"flagKey": key}, ConsistentRead=True).get("Item")
         if flag is None:
             return error(404, "NOT_FOUND", "Flag not found")
-        enabled, reason = decide(flag, "tester01", {"vip"})
+        profile = {"subject": "tester01", "groups": ["vip"]}
+        enabled, reason = decide(flag, profile["subject"], set(profile["groups"]))
         version = int(flag["version"])
         status = 200
         return response(status, {"flagKey": key, "enabled": enabled, "reason": reason,
