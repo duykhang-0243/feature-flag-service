@@ -6,6 +6,7 @@ import os
 import re
 import time
 from datetime import datetime, timezone
+from decimal import Decimal
 from functools import lru_cache
 
 LOGGER = logging.getLogger(__name__)
@@ -40,7 +41,13 @@ def response(status, body=None, headers=None):
     output_headers = {"content-type": "application/json", "cache-control": "no-store"}
     output_headers.update(headers or {})
     return {"statusCode": status, "headers": output_headers,
-            "body": "" if body is None else json.dumps(body)}
+            "body": "" if body is None else json.dumps(body, default=json_default)}
+
+
+def json_default(value):
+    if isinstance(value, Decimal):
+        return int(value) if value == value.to_integral_value() else float(value)
+    raise TypeError(f"Object of type {type(value).__name__} is not JSON serializable")
 
 
 def validate_config(data, create=False):

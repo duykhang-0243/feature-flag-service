@@ -1,4 +1,5 @@
 import importlib.util
+from decimal import Decimal
 from pathlib import Path
 import unittest
 
@@ -42,6 +43,10 @@ class EvaluationTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             evaluation.validate_config({**self.base(), "groupRules": [
                 {"group": "vip", "value": True}, {"group": "vip", "value": False}]})
+
+    def test_response_serializes_dynamodb_decimal_numbers(self):
+        result = evaluation.response(200, {"version": Decimal("2"), "rollout": Decimal("12.5")})
+        self.assertEqual(result["body"], '{"version": 2, "rollout": 12.5}')
 
 
 if __name__ == "__main__":
