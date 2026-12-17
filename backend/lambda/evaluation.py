@@ -70,7 +70,10 @@ def validate_config(data, create=False):
     rollout = data["rolloutPercentage"]
     if rollout is not None and (type(rollout) is not int or not 0 <= rollout <= 100):
         raise ValueError("rolloutPercentage must be null or an integer from 0 to 100")
-    return {key: data[key] for key in CONFIG_KEYS}
+    config = {key: data[key] for key in CONFIG_KEYS}
+    if create:
+        config["flagKey"] = data["flagKey"]
+    return config
 
 
 def parse_body(event):
