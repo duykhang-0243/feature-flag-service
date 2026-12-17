@@ -86,10 +86,11 @@ def deploy(session, account):
     routes = gateway.get_routes(ApiId=api_id).get("Items", [])
     route_keys = ["POST /evaluate", "POST /flags", "GET /flags", "GET /flags/{flagKey}",
                   "PUT /flags/{flagKey}", "DELETE /flags/{flagKey}"]
+    evaluate_route = next((entry for entry in routes if entry["RouteKey"] == "POST /evaluate"), None)
     options = {"ApiId": api_id, "IntegrationType": "AWS_PROXY", "IntegrationMethod": "POST",
                "IntegrationUri": config["FunctionArn"], "PayloadFormatVersion": "2.0"}
-    if route and route.get("Target", "").startswith("integrations/"):
-        integration_id = route["Target"].split("/")[1]
+    if evaluate_route and evaluate_route.get("Target", "").startswith("integrations/"):
+        integration_id = evaluate_route["Target"].split("/")[1]
         gateway.update_integration(IntegrationId=integration_id, **options)
     else:
         integration_id = gateway.create_integration(**options)["IntegrationId"]
