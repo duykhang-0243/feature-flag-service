@@ -1,5 +1,6 @@
 """Run in an authenticated Learner Lab shell with boto3 installed."""
 import argparse
+import hashlib
 import io
 import json
 from pathlib import Path
@@ -83,7 +84,8 @@ def deploy(session, account):
     api = apis[0] if apis else gateway.create_api(Name=API, ProtocolType="HTTP", Tags=TAGS)
     api_id = api["ApiId"]
     routes = gateway.get_routes(ApiId=api_id).get("Items", [])
-    route = next((entry for entry in routes if entry["RouteKey"] == "POST /evaluate"), None)
+    route_keys = ["POST /evaluate", "POST /flags", "GET /flags", "GET /flags/{flagKey}",
+                  "PUT /flags/{flagKey}", "DELETE /flags/{flagKey}"]
     options = {"ApiId": api_id, "IntegrationType": "AWS_PROXY", "IntegrationMethod": "POST",
                "IntegrationUri": config["FunctionArn"], "PayloadFormatVersion": "2.0"}
     if route and route.get("Target", "").startswith("integrations/"):
@@ -91,27 +93,39 @@ def deploy(session, account):
         gateway.update_integration(IntegrationId=integration_id, **options)
     else:
         integration_id = gateway.create_integration(**options)["IntegrationId"]
-    options = {"ApiId": api_id, "Target": f"integrations/{integration_id}", "AuthorizationType": "AWS_IAM"}
-    if route:
-        gateway.update_route(RouteId=route["RouteId"], **options)
-    else:
-        gateway.create_route(RouteKey="POST /evaluate", **options)
-    missing(client.add_permission, "ResourceConflictException", FunctionName=FUNCTION,
-            StatementId=f"evaluate-{api_id}", Action="lambda:InvokeFunction",
-            Principal="apigateway.amazonaws.com",
-            SourceArn=f"arn:aws:execute-api:{REGION}:{account}:{api_id}/*/POST/evaluate")
+    route_options = {"ApiId": api_id, "Target": f"integrations/{integration_id}",
+                     "AuthorizationType": "AWS_IAM"}
+    for route_key in route_keys:
+        route = next((entry for entry in routes if entry["RouteKey"] == route_key), None)
+        if route:
+            gateway.update_route(RouteId=route["RouteId"], **route_options)
+        else:
+            gateway.create_route(RouteKey=route_key, **route_options)
+        method, path = route_key.split(" ", 1)
+        statement = f"route-{api_id}-{method.lower()}-{hashlib.sha1(path.encode()).hexdigest()[:10]}"
+        missing(client.add_permission, "ResourceConflictException", FunctionName=FUNCTION,
+                StatementId=statement, Action="lambda:InvokeFunction",
+                Principal="apigateway.amazonaws.com",
+                SourceArn=f"arn:aws:execute-api:{REGION}:{account}:{api_id}/*/{method}"
+                          f"{path.replace('{flagKey}', '*')}")
     if not missing(gateway.get_stage, "NotFoundException", ApiId=api_id, StageName="$default"):
         gateway.create_stage(ApiId=api_id, StageName="$default", AutoDeploy=True)
-    return api["ApiEndpoint"] + "/evaluate"
+    return api["ApiEndpoint"]
 
 
-def verify(session, url):
+def signed_request(session, method, url, body=None, headers=None):
+    data = json.dumps(body) if body is not None else None
+    request_headers = {"content-type": "application/json", **(headers or {})}
+    request = AWSRequest(method=method, url=url, data=data, headers=request_headers)
+    SigV4Auth(session.get_credentials().get_frozen_credentials(), "execute-api", REGION).add_auth(request)
+    return URLLib3Session(timeout=15).send(request.prepare())
+
+
+def verify(session, endpoint):
     import time
+    url = endpoint + "/evaluate"
     for attempt in range(6):
-        request = AWSRequest(method="POST", url=url, data='{"flagKey":"new_cart"}',
-                             headers={"content-type": "application/json"})
-        SigV4Auth(session.get_credentials().get_frozen_credentials(), "execute-api", REGION).add_auth(request)
-        result = URLLib3Session(timeout=15).send(request.prepare())
+        result = signed_request(session, "POST", url, {"flagKey": "new_cart"})
         if result.status_code == 200:
             break
         if attempt < 5:
@@ -119,10 +133,39 @@ def verify(session, url):
     print("POST /evaluate:", result.status_code, result.text)
     print("API request ID:", result.headers.get("x-amzn-requestid") or result.headers.get("apigw-requestid"))
     assert result.status_code == 200 and json.loads(result.text)["flagKey"] == "new_cart"
-    unsigned = URLLib3Session(timeout=15).send(
-        AWSRequest(method="POST", url=url, data='{"flagKey":"new_cart"}').prepare())
+    unsigned = URLLib3Session(timeout=15).send(AWSRequest(method="POST", url=url,
+        data='{"flagKey":"new_cart"}', headers={"content-type": "application/json"}).prepare())
     print("Unsigned POST /evaluate:", unsigned.status_code)
     assert unsigned.status_code in (401, 403)
+
+    base = endpoint + "/flags"
+    test_key = "codex_week2_smoke"
+    body = {"flagKey": test_key, "enabled": True, "userRules": {}, "groupRules": [],
+            "rolloutPercentage": None, "defaultValue": False}
+    created = signed_request(session, "POST", base, body)
+    print("POST /flags:", created.status_code, created.text)
+    assert created.status_code in (201, 409)
+    if created.status_code == 409:
+        current = signed_request(session, "GET", base + "/" + test_key)
+        version = json.loads(current.text)["version"]
+    else:
+        version = json.loads(created.text)["version"]
+    fetched = signed_request(session, "GET", base + "/" + test_key)
+    print("GET /flags/{flagKey}:", fetched.status_code, fetched.text)
+    assert fetched.status_code == 200 and json.loads(fetched.text)["flagKey"] == test_key
+    body["enabled"] = False
+    updated = signed_request(session, "PUT", base + "/" + test_key, body,
+                             {"if-match": f'"{version}"'})
+    print("PUT /flags/{flagKey}:", updated.status_code, updated.text)
+    assert updated.status_code == 200 and json.loads(updated.text)["version"] == version + 1
+    stale = signed_request(session, "PUT", base + "/" + test_key, body,
+                           {"if-match": f'"{version}"'})
+    print("Stale PUT:", stale.status_code)
+    assert stale.status_code == 412
+    deleted = signed_request(session, "DELETE", base + "/" + test_key,
+                             headers={"if-match": f'"{version + 1}"'})
+    print("DELETE /flags/{flagKey}:", deleted.status_code)
+    assert deleted.status_code == 204
 
 
 if __name__ == "__main__":
