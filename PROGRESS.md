@@ -24,8 +24,14 @@ VERIFIED áp dụng cho tài liệu và minh chứng hiện có. Sinh viên ch�
 |feature-flag-artifacts-736474493378-us-east-1 • S3 General purpose|us-east-1 • arn:aws:s3:::feature-flag-artifacts-736474493378-us-east-1|Project=FeatureFlagService, Owner=24110243, Environment=dev|11/12/2026 11:26:54 UTC+7|VERIFIED • Objects (0), Properties, Permissions và danh sách sau tạo. Giữ cho bản build demo. Xem README trước khi dọn.|
 
 LabRole và VPC mặc định có sẵn. Không sửa hoặc xóa. [Nhật ký ảnh](docs/weekly-reports/week-01-evidence-index.md).
-# Tuần 2 · 16/12/2026
+# Tiến độ tuần 2 · 16–17/12/2026
 
-Đã kiểm tra hai bước quyền riêng biệt. Learner Lab cho phép gán `LabRole` cho Lambda, và Lambda đọc được DynamoDB khi chạy với role đó. `POST /evaluate` trả HTTP 200 với yêu cầu ký SigV4 và HTTP 403 với yêu cầu không ký.
+| Hạng mục | Trạng thái | Căn cứ |
+|---|---|---|
+| DynamoDB và Lambda evaluation | VERIFIED | Bảng `feature-flags-dev`; hàm `feature-flags-dev-evaluate` dùng `LabRole`, đọc được dữ liệu và trả HTTP 200 khi gọi trực tiếp. |
+| API evaluation và xác thực | VERIFIED | `POST /evaluate` ký SigV4 trả 200; yêu cầu không ký trả 403. |
+| API quản trị cờ | VERIFIED | Trên AWS: POST 201, GET 200, PUT 200 (version 2), stale PUT 412, DELETE 204. Mục thử đã được xóa. |
+| Kiểm thử cục bộ | VERIFIED | 7 unittest đạt; `py_compile` và `git diff --check` đạt tại commit triển khai. |
+| SDK, demo và kiểm thử đa người dùng | NOT_STARTED | Chưa có minh chứng thực hiện trong tuần 2. |
 
-[Kết quả triển khai, kiểm thử và hướng dẫn tái lập](evidence/week-02/README.md)
+[Kết quả triển khai, kiểm thử, phạm vi và hướng dẫn tái lập](evidence/week-02/README.md)

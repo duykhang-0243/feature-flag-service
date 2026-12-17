@@ -1,37 +1,46 @@
-# Minh chứng triển khai ngày 16/12/2026
+# Minh chứng triển khai và kiểm thử tuần 2 · 16–17/12/2026
 
-Kiểm tra trong AWS CloudShell của Learner Lab, vùng `us-east-1`. Mã triển khai được chạy từ commit `b2ff1f23b8a02456bd243bfec72067f4439427e0`.
+Kiểm tra trong AWS Academy Learner Lab bằng CloudShell, vùng `us-east-1`. Sinh viên chủ trì việc xác định yêu cầu và phạm vi kiểm thử; ChatGPT Codex hỗ trợ cập nhật mã, chạy lệnh triển khai theo ủy quyền và ghi lại kết quả. Các kết quả dưới đây là phản hồi quan sát trực tiếp từ AWS, không gồm mã tài khoản hoặc request ID.
 
-| Kiểm tra | Kết quả quan sát |
+## Tài nguyên và cấu hình đã kiểm tra
+
+| Thành phần | Kết quả quan sát |
 |---|---|
-| DynamoDB | Bảng `feature-flags-dev` ở trạng thái `ACTIVE` với khóa phân vùng `flagKey`. Script nạp dữ liệu mẫu, giữ nguyên mục đã tồn tại. |
-| Lambda Execution Role | `feature-flags-dev-evaluate` được cấu hình dùng `LabRole`. |
-| Gọi Lambda trực tiếp | Trạng thái 200, cờ `new_cart` trả `USER_OVERRIDE`. Hàm đã đọc bản ghi DynamoDB qua `GetItem`. |
-| API Gateway | HTTP API `feature-flags-dev-evaluation`, tuyến `POST /evaluate`, xác thực `AWS_IAM`. |
-| Gọi API có ký SigV4 | HTTP 200 và phản hồi JSON bên dưới. |
-| Gọi API không ký | HTTP 403. |
-| CloudWatch | Log nhóm `/aws/lambda/feature-flags-dev-evaluate` có hai quyết định `USER_OVERRIDE`, trạng thái 200. Một dòng từ lượt gọi Lambda trực tiếp với mã `direct-role-probe` và một dòng từ API Gateway. |
+| DynamoDB | Bảng `feature-flags-dev` tồn tại; partition key `flagKey`. Mục mẫu được nạp có điều kiện để không ghi đè mục sẵn có. |
+| Lambda | Hàm `feature-flags-dev-evaluate` chạy với `LabRole`; lời gọi trực tiếp đọc DynamoDB và trả HTTP 200. |
+| API Gateway | HTTP API `feature-flags-dev-evaluation`, stage `$default`; các tuyến đánh giá và quản trị dùng xác thực `AWS_IAM`. |
+| Quyền gọi API | `POST /evaluate` được ký SigV4 trả 200; cùng yêu cầu không ký trả 403. |
 
-Phản hồi AWS được ghi lại từ CloudShell
+## Kết quả kiểm thử API trên AWS
 
-```json
-{"flagKey":"new_cart","enabled":true,"reason":"USER_OVERRIDE","version":1,"ttlSeconds":30}
-```
+Lượt kiểm thử CRUD được chạy với một khóa tạm `codex_week2_smoke`, sau khi xác nhận khóa chưa tồn tại. Script kiểm tra phiên bản dùng `If-Match` và xóa mục thử ở cuối lượt.
 
-Payload HTTP đã ký dùng cho lượt thử
+| Thao tác | Kết quả quan sát | Đánh giá |
+|---|---:|---|
+| `POST /evaluate` đã ký SigV4 | 200 | Đánh giá `new_cart`, kết quả `USER_OVERRIDE`, version 1. |
+| `POST /evaluate` không ký | 403 | API từ chối yêu cầu thiếu xác thực IAM. |
+| `POST /flags` | 201 | Tạo mục kiểm thử mới, version 1. |
+| `GET /flags/{flagKey}` | 200 | Đọc lại đúng khóa vừa tạo. |
+| `PUT /flags/{flagKey}` với `If-Match: "1"` | 200 | Cập nhật thành công, version tăng lên 2. |
+| `PUT /flags/{flagKey}` tiếp tục dùng version cũ | 412 | Từ chối cập nhật cũ theo cơ chế optimistic concurrency. |
+| `DELETE /flags/{flagKey}` với `If-Match: "2"` | 204 | Xóa thành công. |
 
-```json
-{"flagKey":"new_cart"}
-```
+Các lượt chạy trước đó có thể trả `409 CONFLICT` ở bước tạo do khóa thử còn tồn tại từ lần chạy bị gián đoạn. Lượt kiểm thử sạch nêu trên đã xóa khóa trước khi chạy, nhận `201`, hoàn tất các thao tác sau và xóa khóa. Sau kiểm tra, các khóa thử `codex_week2_smoke`, `codex_debug` và `codex_direct_api` đều không còn trong bảng.
 
-Lab hiện ánh xạ danh tính IAM trong tài khoản sang một hồ sơ thử nghiệm phía máy chủ (`tester01`, nhóm `vip`). Người gọi không truyền `userId` hoặc nhóm. Kết quả trên minh họa luồng đánh giá với hồ sơ đó. Kiểm thử cục bộ với DynamoDB mô phỏng có 11 ca đạt, gồm tắt toàn cục, ngoại lệ, ưu tiên nhóm, rollout 0% và 100%, mặc định, kiểm tra danh tính, đầu vào, đọc bản ghi và trường hợp thiếu cờ.
+## Kiểm thử cục bộ
 
-## Tái lập trong tài khoản Lab
+`python -m unittest discover -s tests -v`: 7 kiểm thử đạt. `py_compile` cho `backend/lambda/evaluation.py` và `scripts/deploy_evaluate.py` đạt; `git diff --check` không báo lỗi tại commit triển khai được kiểm tra.
 
-Từ gốc repo, chạy trong CloudShell có boto3. Điền mã tài khoản Lab dự kiến để script xác minh trước khi tạo tài nguyên.
+## Tái lập trong phiên Learner Lab
+
+Từ thư mục gốc repo, sau khi xác nhận phiên Lab đang hoạt động và đúng tài khoản dự kiến:
 
 ```bash
 python3 scripts/deploy_evaluate.py --account <ID_TAI_KHOAN_LAB>
 ```
 
-Script tạo hoặc cập nhật tuyến đánh giá. Các API quản trị `/flags`, SDK và kiểm thử nhiều người dùng trên AWS thuộc các mốc sau.
+Script kiểm tra account ID trước khi triển khai, tạo hoặc tái sử dụng bảng, cập nhật Lambda/API Gateway rồi chạy smoke test đã ký SigV4. Smoke test tạo và xóa một mục tạm. Không chạy lệnh với tài khoản ngoài Learner Lab hoặc thay mã tài khoản dự kiến bằng giá trị không khớp.
+
+## Phạm vi và việc còn lại
+
+Tuần 2 đã triển khai và xác minh đường đánh giá cờ cùng API quản trị CRUD cơ bản trên AWS. Các SDK JavaScript/Python, demo tích hợp, kiểm thử nhiều người dùng và theo dõi chi phí vẫn là công việc tiếp theo; chưa được mô tả là đã hoàn tất.
