@@ -99,6 +99,8 @@ def flag_response(status, flag):
 def manage(event, method, path, query):
     path_parameters = event.get("pathParameters") or {}
     key = path_parameters.get("flagKey")
+    if not key and path.startswith("/flags/"):
+        key = path.rsplit("/", 1)[-1]
     headers = {k.lower(): v for k, v in (event.get("headers") or {}).items()}
     if method == "POST" and path == "/flags":
         data = validate_config(parse_body(event), create=True)
