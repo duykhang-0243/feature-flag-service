@@ -24,7 +24,7 @@ class FeatureFlagClient:
     """
 
     def __init__(self, endpoint, region="us-east-1", session=None,
-                 ttl_seconds=30, timeout_seconds=2):
+                 ttl_seconds=30, timeout_seconds=2, http_session=None):
         parsed = urlparse(endpoint)
         if (parsed.scheme != "https" or not parsed.netloc or parsed.path not in ("", "/")
                 or parsed.query or parsed.fragment or parsed.username or parsed.password):
@@ -43,7 +43,7 @@ class FeatureFlagClient:
         self._endpoint = endpoint.rstrip("/")
         self._region = region
         self._ttl = min(float(ttl_seconds), _MAX_TTL_SECONDS)
-        self._http = URLLib3Session(timeout=timeout_seconds)
+        self._http = http_session or URLLib3Session(timeout=timeout_seconds)
         self._cache = {}
 
     def evaluate(self, flag_key):

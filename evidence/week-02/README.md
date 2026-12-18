@@ -29,7 +29,7 @@ Các lượt chạy trước đó có thể trả `409 CONFLICT` ở bước t�
 
 ## Kiểm thử cục bộ
 
-`python -m unittest discover -s tests -v`: 7 kiểm thử đạt. `py_compile` cho `backend/lambda/evaluation.py` và `scripts/deploy_evaluate.py` đạt; `git diff --check` không báo lỗi tại commit triển khai được kiểm tra.
+Kiểm thử backend tại commit triển khai trước đó: 7 unittest đạt. Ngày 18/12, bộ kiểm thử mở rộng đạt 12 unittest (7 backend và 5 SDK) trên Python 3.15; `py_compile` cho SDK và `git diff --check` đạt. Các kiểm thử SDK dùng HTTP transport giả lập, nên xác nhận logic ký request, cache, fallback và retry cục bộ; chưa thay thế kiểm thử tích hợp trực tiếp với API AWS.
 
 ## Tái lập trong phiên Learner Lab
 
@@ -47,4 +47,4 @@ Tuần 2 đã triển khai và xác minh đường đánh giá cờ cùng API qu
 
 ## Tiến độ ngày 18/12
 
-Đã tạo bản đầu của Python SDK tại `sdk/python/feature_flags/`. Client ký yêu cầu bằng SigV4, cache quyết định thành công tối đa 30 giây và dùng giá trị fallback `false` khi API lỗi. Đây mới là trạng thái mã nguồn; chưa có kết quả kiểm thử tích hợp hoặc minh chứng AWS cho SDK. SDK không đưa vào trình duyệt. Do Lambda hiện ánh xạ principal sang hồ sơ thử nghiệm cố định, tính năng chọn user/group theo từng caller chưa được cung cấp.
+Đã hoàn thiện bản đầu của Python SDK tại `sdk/python/feature_flags/`, gồm client ký yêu cầu bằng SigV4, cache quyết định thành công tối đa 30 giây, fallback `false` khi API lỗi và lệnh xóa cache. Năm kiểm thử cục bộ đạt. Chưa có kiểm thử tích hợp trực tiếp hoặc minh chứng AWS cho SDK. SDK không đưa vào trình duyệt. Do Lambda hiện ánh xạ principal sang hồ sơ thử nghiệm cố định, tính năng chọn user/group theo từng caller chưa được cung cấp.

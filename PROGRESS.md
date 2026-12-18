@@ -24,15 +24,15 @@ VERIFIED áp dụng cho tài liệu và minh chứng hiện có. Sinh viên ch�
 |feature-flag-artifacts-736474493378-us-east-1 • S3 General purpose|us-east-1 • arn:aws:s3:::feature-flag-artifacts-736474493378-us-east-1|Project=FeatureFlagService, Owner=24110243, Environment=dev|11/12/2026 11:26:54 UTC+7|VERIFIED • Objects (0), Properties, Permissions và danh sách sau tạo. Giữ cho bản build demo. Xem README trước khi dọn.|
 
 LabRole và VPC mặc định có sẵn. Không sửa hoặc xóa. [Nhật ký ảnh](docs/weekly-reports/week-01-evidence-index.md).
-# Tiến độ tuần 2 · 16–17/12/2026
+# Tiến độ tuần 2 · 16–18/12/2026
 
 | Hạng mục | Trạng thái | Căn cứ |
 |---|---|---|
 | DynamoDB và Lambda evaluation | VERIFIED | Bảng `feature-flags-dev`; hàm `feature-flags-dev-evaluate` dùng `LabRole`, đọc được dữ liệu và trả HTTP 200 khi gọi trực tiếp. |
 | API evaluation và xác thực | VERIFIED | `POST /evaluate` ký SigV4 trả 200; yêu cầu không ký trả 403. |
 | API quản trị cờ | VERIFIED | Trên AWS: POST 201, GET 200, PUT 200 (version 2), stale PUT 412, DELETE 204. Mục thử đã được xóa. |
-| Kiểm thử cục bộ | VERIFIED | 7 unittest đạt; `py_compile` và `git diff --check` đạt tại commit triển khai. |
-| Python SDK | IN_PROGRESS | Có client SigV4 và cache TTL trong `sdk/python/feature_flags/`; chưa kiểm thử tích hợp sau khi tạo. |
+| Kiểm thử backend và SDK | VERIFIED_LOCAL | 12 unittest đạt (7 backend, 5 SDK); `py_compile` và `git diff --check` đạt. |
+| Python SDK | VERIFIED_LOCAL | Client SigV4, cache TTL tối đa 30 giây, fallback an toàn; đã có hướng dẫn và kiểm thử cục bộ. Chưa xác minh SDK trực tiếp với API AWS. |
 | JavaScript SDK, demo và kiểm thử đa người dùng | NOT_STARTED | Chưa có minh chứng thực hiện. |
 
 [Kết quả triển khai, kiểm thử, phạm vi và hướng dẫn tái lập](evidence/week-02/README.md)
