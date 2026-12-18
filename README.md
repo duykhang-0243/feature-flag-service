@@ -6,6 +6,8 @@ Ngô Duy Khang • 24110243 • Cloud Computing, HK1 2026–2027, đợt 2 • G
 
 Đã triển khai và kiểm tra API đánh giá cờ cùng API quản trị cơ bản trên Learner Lab: evaluation có SigV4 trả 200, yêu cầu không ký trả 403; CRUD đạt POST 201, GET 200, PUT 200 (version 2), cập nhật bằng version cũ trả 412 và DELETE 204. Bản ghi thử đã được dọn sau kiểm thử. [Minh chứng và hướng dẫn tái lập](evidence/week-02/README.md).
 
+Đã bắt đầu SDK Python có ký SigV4 phía máy chủ, cache thành công tối đa 30 giây và fallback `false` khi API lỗi. SDK hiện ở giai đoạn triển khai mã; chưa ghi nhận kết quả kiểm thử tích hợp. Không dùng trong trình duyệt vì SDK cần credential IAM. Backend Lab hiện ánh xạ danh tính sang hồ sơ thử nghiệm cố định. [Hướng dẫn SDK](sdk/python/README.md).
+
 ## Tuần 1 · 10 giờ thực hành
 
 [Báo cáo Markdown đầy đủ](docs/weekly-reports/week-01-report.md) · [Ảnh và nhật ký](evidence/week-01/) · [Lịch sử commit](https://github.com/duykhang-0243/feature-flag-service/commits/main/)

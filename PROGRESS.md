@@ -32,6 +32,7 @@ LabRole và VPC mặc định có sẵn. Không sửa hoặc xóa. [Nhật ký �
 | API evaluation và xác thực | VERIFIED | `POST /evaluate` ký SigV4 trả 200; yêu cầu không ký trả 403. |
 | API quản trị cờ | VERIFIED | Trên AWS: POST 201, GET 200, PUT 200 (version 2), stale PUT 412, DELETE 204. Mục thử đã được xóa. |
 | Kiểm thử cục bộ | VERIFIED | 7 unittest đạt; `py_compile` và `git diff --check` đạt tại commit triển khai. |
-| SDK, demo và kiểm thử đa người dùng | NOT_STARTED | Chưa có minh chứng thực hiện trong tuần 2. |
+| Python SDK | IN_PROGRESS | Có client SigV4 và cache TTL trong `sdk/python/feature_flags/`; chưa kiểm thử tích hợp sau khi tạo. |
+| JavaScript SDK, demo và kiểm thử đa người dùng | NOT_STARTED | Chưa có minh chứng thực hiện. |
 
 [Kết quả triển khai, kiểm thử, phạm vi và hướng dẫn tái lập](evidence/week-02/README.md)

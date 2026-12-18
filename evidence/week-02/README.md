@@ -43,4 +43,8 @@ Script kiểm tra account ID trước khi triển khai, tạo hoặc tái sử d
 
 ## Phạm vi và việc còn lại
 
-Tuần 2 đã triển khai và xác minh đường đánh giá cờ cùng API quản trị CRUD cơ bản trên AWS. Các SDK JavaScript/Python, demo tích hợp, kiểm thử nhiều người dùng và theo dõi chi phí vẫn là công việc tiếp theo; chưa được mô tả là đã hoàn tất.
+Tuần 2 đã triển khai và xác minh đường đánh giá cờ cùng API quản trị CRUD cơ bản trên AWS. SDK Python đã có bản đầu nhưng chưa kiểm thử tích hợp; SDK JavaScript, demo tích hợp, kiểm thử nhiều người dùng và theo dõi chi phí vẫn là công việc tiếp theo.
+
+## Tiến độ ngày 18/12
+
+Đã tạo bản đầu của Python SDK tại `sdk/python/feature_flags/`. Client ký yêu cầu bằng SigV4, cache quyết định thành công tối đa 30 giây và dùng giá trị fallback `false` khi API lỗi. Đây mới là trạng thái mã nguồn; chưa có kết quả kiểm thử tích hợp hoặc minh chứng AWS cho SDK. SDK không đưa vào trình duyệt. Do Lambda hiện ánh xạ principal sang hồ sơ thử nghiệm cố định, tính năng chọn user/group theo từng caller chưa được cung cấp.
