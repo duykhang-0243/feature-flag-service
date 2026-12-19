@@ -1,0 +1,8 @@
+Source commit: 5735613d2a0f22628179584e419fcb83e63eb6f3
+Command: python scripts/check_week03.py
+Environment: local, sample flag new_cart
+local tester01 ['control'] True USER_OVERRIDE
+local blocked01 ['vip'] False USER_OVERRIDE
+local guest01 ['vip'] True GROUP_MATCH
+local guest02 ['control', 'vip'] False GROUP_MATCH
+Exit code: 0

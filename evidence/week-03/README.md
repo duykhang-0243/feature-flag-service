@@ -1,5 +1,9 @@
 # Tuần 3 · Đánh giá theo hồ sơ và tích hợp SDK
 
+## Ngày 1 · Kiểm thử bốn hồ sơ cục bộ
+
+[Nhật ký CLI của lượt chạy ngày 1](day-01-profiles.txt) ghi commit nguồn, lệnh, từng quyết định và mã thoát.
+
 Chạy từ gốc repo bằng `python scripts/check_week03.py`. Kết quả quan sát khi dùng hàm quyết định của backend với cờ mẫu `new_cart`:
 
 ```text
