@@ -4,6 +4,8 @@ Ngô Duy Khang • 24110243 • Cloud Computing, HK1 2026–2027, đợt 2 • G
 
 ## Tuần 2 · triển khai AWS
 
+**8 giờ thực hành cá nhân, 16–18/12/2026.** [Báo cáo và bảng khai báo AI](docs/weekly-reports/week-02-report.md) · [Nhật ký](docs/weekly-reports/week-02-worklog.md) · [Vấn đáp](docs/weekly-reports/week-02-presentation-guide.md)
+
 Đã triển khai và kiểm tra API đánh giá cờ cùng API quản trị cơ bản trên Learner Lab: evaluation có SigV4 trả 200, yêu cầu không ký trả 403; CRUD đạt POST 201, GET 200, PUT 200 (version 2), cập nhật bằng version cũ trả 412 và DELETE 204. Bản ghi thử đã được dọn sau kiểm thử. [Minh chứng và hướng dẫn tái lập](evidence/week-02/README.md).
 
 SDK Python có ký SigV4 phía máy chủ, cache thành công tối đa 30 giây và fallback `false` khi API lỗi. Năm kiểm thử cục bộ của SDK đạt; chưa xác minh SDK trực tiếp với API AWS. Không dùng trong trình duyệt vì SDK cần credential IAM. Backend Lab hiện ánh xạ danh tính sang hồ sơ thử nghiệm cố định. [Hướng dẫn SDK](sdk/python/README.md).

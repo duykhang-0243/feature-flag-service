@@ -26,6 +26,8 @@ VERIFIED áp dụng cho tài liệu và minh chứng hiện có. Sinh viên ch�
 LabRole và VPC mặc định có sẵn. Không sửa hoặc xóa. [Nhật ký ảnh](docs/weekly-reports/week-01-evidence-index.md).
 # Tiến độ tuần 2 · 16–18/12/2026
 
+Sinh viên xác nhận 8 giờ thực hiện cá nhân. [Báo cáo, commit và khai báo AI](docs/weekly-reports/week-02-report.md). Phần theo dõi tiếp theo nằm tại [minh chứng tuần 3](evidence/week-03/README.md).
+
 | Hạng mục | Trạng thái | Căn cứ |
 |---|---|---|
 | DynamoDB và Lambda evaluation | VERIFIED | Bảng `feature-flags-dev`; hàm `feature-flags-dev-evaluate` dùng `LabRole`, đọc được dữ liệu và trả HTTP 200 khi gọi trực tiếp. |
