@@ -38,13 +38,3 @@ Sinh viên xác nhận 8 giờ thực hiện cá nhân. [Báo cáo, commit và k
 | JavaScript SDK, demo và kiểm thử đa người dùng | NOT_STARTED | Chưa có minh chứng thực hiện. |
 
 [Kết quả triển khai, kiểm thử, phạm vi và hướng dẫn tái lập](evidence/week-02/README.md)
-
-## Kế hoạch tuần 3 · Ba ngày thực hiện
-
-| Ngày | Công việc | Kết quả và minh chứng cần lưu |
-|---|---|---|
-| 1 · Kiểm thử hồ sơ | Đối chiếu bốn quyết định của cờ `new_cart` với thứ tự ưu tiên trong cấu hình. Phần chạy cục bộ đã đạt 4/4. | Đã có bảng kết quả dạng văn bản trong [minh chứng tuần 3](evidence/week-03/README.md). Chụp ảnh CLI của lượt chạy khi thực hành. |
-| 2 · Tích hợp SDK với AWS | Trong CloudShell của Learner Lab tại `us-east-1`, ghi commit đang dùng và chạy `python3 scripts/check_week03.py --aws`. Kiểm tra dòng `AWS SDK` của hồ sơ cố định trên Lambda. | Lưu ảnh CLI có lệnh, commit và phản hồi thực tế vào `evidence/week-03/`. Chụp ảnh cấu hình Lambda hiển thị Execution Role. Nếu lượt gọi lỗi, ghi lỗi và kết quả sau khi xử lý. |
-| 3 · Hoàn thiện báo cáo | Tổng hợp kết quả cục bộ và lượt gọi AWS. Ghi ngày, số giờ thực tế từng buổi và tổng giờ do sinh viên xác nhận. | Nhập Markdown trực tiếp trên website. Trong thân báo cáo có bảng khai báo ChatGPT Codex, hash commit chính, link từng file mã nguồn và link ảnh minh chứng. |
-
-Sau mỗi buổi, ghi thời lượng cá nhân và lưu thay đổi thực tế lên GitHub để có căn cứ tổng hợp vào ngày 3.
